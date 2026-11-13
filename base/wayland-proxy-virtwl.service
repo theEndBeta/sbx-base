@@ -1,0 +1,14 @@
+[Unit]
+Description=wayland-proxy-virtwl
+Documentation=https://github.com/talex5/wayland-proxy-virtwl.git
+
+[Service]
+Delegate=true
+Type=exec
+KillMode=process
+ExecStart=/usr/local/bin/wayland-proxy-virtwl --virtio-gpu --wayland-display wayland-0 --x-display=0
+
+[Install]
+WantedBy=default.target
+
+# vim: set ft=systemd:

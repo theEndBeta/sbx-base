@@ -14,12 +14,14 @@ base_image_name = "{{ vars.image_name }}-base"
 base_tag = "{{ vars.base_registry }}/{{ vars.base_image_name }}:{{ vars.ver }}"
 
 oci_dir = "mise-oci"
-sbx_name = "sbx-sandbox"
+sbx_name = "som"
 
 [oci]
+from = "forge.larkspur.casa/sandbox-base-som:v0.0.1"
 tag = "{{ vars.tag }}"
 user = "1000:1000"
 user_id = 1000
+# entrypoint = ["/sbin/init"]
 
 [tools]
 eza = "latest"
@@ -100,6 +102,25 @@ run = "msb rm {{ vars.sbx_name }}"
 description = "Remove the sandbox microvm (if exists) - {{ vars.sbx_name }}"
 env = { "MSB_CONFIG_PATH" = "$HOME/.config/microsandbox/config.json" }
 run = "msb stop {{ vars.sbx_name }}"
+
+[tasks.smol-create]
+run = "smolvm vm create --name {{ vars.sbx_name }} --smolfile=Smolfile"
+
+[tasks.smol-start]
+run = "smolvm vm start --name {{ vars.sbx_name }}"
+
+[tasks.smol-rm]
+run = "smolvm vm rm --name {{ vars.sbx_name }}"
+
+[tasks.smol-shell]
+usage = '''
+flag "--root" help="shell as root user"
+'''
+run = '''
+ smolvm vm exec -it \
+  --name {{ vars.sbx_name }} \
+  systemd-run --system --scope sudo -iu {{ 'root' if usage.root else 'sbx' }}
+'''
 
 [tasks.full-build]
 description = "Full build of base through tooled sandbox"

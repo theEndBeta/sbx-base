@@ -1,0 +1,12 @@
+image = "10.20.1.14:5000/sandbox-base-som:v0.0.1"
+net = true
+gpu = true
+net_backend = "virtio-net"
+entrypoint = ["/sbin/init"]
+cmd = []
+
+[dev]
+
+[network]
+
+# vim: set ft=toml:

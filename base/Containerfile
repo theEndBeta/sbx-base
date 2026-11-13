@@ -1,24 +1,105 @@
-FROM registry.fedoraproject.org/fedora-minimal:44
+ARG FEDORA_IMAGE=registry.fedoraproject.org/fedora-minimal
+ARG FEDORA_VERSION=45
+FROM docker.io/rust:1.99 as sommelier
+
+WORKDIR /app
+
+RUN git clone --depth 1 --branch v0.2.1 https://github.com/google/sommelier-rs.git .
+
+RUN cargo build --release && ls
+
+
+FROM docker.io/debian:13-slim as kilo-desktop
+
+WORKDIR /app
+
+ADD https://autoupdate.desktop.anaconda.com/kilo-desktop/latest/latest/linux/x64/kilo-desktop.deb /app/kilo-desktop.deb
+
+RUN dpkg-deb -x kilo-desktop.deb kilo-desktop
+
+
+FROM ${FEDORA_IMAGE}:${FEDORA_VERSION} as wayland-proxy
 
 RUN useradd --create-home --shell /bin/fish --uid 1000 --user-group sbx
+
+RUN --mount=type=cache,target=/var/cache/libdnf5 \
+  dnf install -y git opam libdrm-devel
+
+RUN mkdir -m 0775 -p /workspace && chown sbx:sbx /workspace
+
+USER sbx
+WORKDIR /workspace
+
+RUN git clone --recursive https://github.com/talex5/wayland-proxy-virtwl.git \
+  && cd wayland-proxy-virtwl/ \
+  && opam init --confirm-level=yes \
+  && opam install --confirm-level=yes .
+
+
+FROM ${FEDORA_IMAGE}:${FEDORA_VERSION}
+
+RUN useradd --create-home --shell /bin/fish --uid 1000 --user-group sbx -G render,video
 
 RUN mkdir -p /workspace /home/sbx/.config /home/sbx/.local/share \
   && chown -R "sbx:sbx" /workspace /home/sbx/.config /home/sbx/.local
 
-RUN --mount=type=cache,target=/var/cache/libdnf5 \
-  dnf install -y fish git
+COPY ./vscodium.repo /etc/yum.repos.d/vscodium.repo
+COPY ./wayland-proxy-virtwl.service /etc/systemd/user/wayland-proxy-virtwl.service
 
 RUN --mount=type=cache,target=/var/cache/libdnf5 \
   dnf install -y \
   clang \
+  nodejs \
+  nspr-devel \
+  nss-devel \
+  atk-devel \
+  at-spi2-atk-devel \
+  cups-devel \
+  cairo-devel \
+  gtk3-devel \
   openssl \
   openssl-devel \
   zstd \
-  zip
+  zip \
+  sudo-rs \
+  pam \
+  systemd
+
+RUN --mount=type=cache,target=/var/cache/libdnf5 \
+  dnf install -y \
+  fish \
+  git \
+  eza \
+  fd-find \
+  jq \
+  just \
+  ripgrep \
+  shellcheck \
+  tmux \
+  yq \
+  gh \
+  glab \
+  neovim \
+  firefox \
+  chromium \
+  codium
+
 
 RUN --mount=type=cache,target=/var/cache/libdnf5 \
   dnf install -y procps-ng iproute
 
+RUN systemctl --global enable wayland-proxy-virtwl.service
 
-ENTRYPOINT []
+COPY --link --chmod 0775 ./bin/ /usr/local/bin/
+
+COPY --link --chmod=755 --from=sommelier /app/target/release/sommelier /usr/local/bin/sommelier
+
+COPY --link --from=kilo-desktop /app/kilo-desktop /
+
+COPY --link --from=wayland-proxy /home/sbx/.opam/default/bin/wayland-proxy-virtwl /usr/local/bin/wayland-proxy-virtwl
+
+# XDG_RUNTIME_DIR=/run sommelier wayland-0
+# export DISPLAY=/run/wayland-0
+
+ENTRYPOINT ["/sbin/init"]
 CMD ["/bin/fish"]

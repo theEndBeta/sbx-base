@@ -1,0 +1,6 @@
+#!/usr/bin/bash
+
+export DISPLAY=$XDG_RUNTIME_DIR/wayland-0
+export WAYLAND_DISPLAY=$XDG_RUNTIME_DIR/wayland-0
+export ELECTRON_ENABLE_WAYLAND=1
+/usr/bin/chromium-browser --ozone-platform=wayland

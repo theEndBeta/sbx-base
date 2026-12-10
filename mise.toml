@@ -6,7 +6,7 @@ experimental = true
 [vars]
 ver = "v0.0.2"
 registry = "forge.larkspur.casa/theendbeta"
-image_name = "sandbox"
+image_name = "sandbox-som"
 tag = "{{ vars.registry }}/{{ vars.image_name }}:{{ vars.ver }}"
 
 base_registry = "{{ vars.registry }}"
@@ -24,18 +24,6 @@ user_id = 1000
 # entrypoint = ["/sbin/init"]
 
 [tools]
-eza = "latest"
-fd = "latest"
-jq = "latest"
-just = "latest"
-ripgrep = "latest"
-shellcheck = "latest"
-tmux = "latest"
-yq = "latest"
-github-cli = "latest"
-glab = "latest"
-neovim = "latest"
-
 "github:Kilo-Org/kilocode" = "7.8"
 
 [tools."github:superradcompany/microsandbox"]

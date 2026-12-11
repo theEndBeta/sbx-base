@@ -90,7 +90,7 @@ RUN --mount=type=cache,target=/var/cache/libdnf5 \
 
 RUN systemctl --global enable wayland-proxy-virtwl.service
 
-COPY --link --chmod 0775 ./bin/ /usr/local/bin/
+COPY --chmod=0775 ./bin/ /usr/local/bin/
 
 COPY --link --chmod=755 --from=sommelier /app/target/release/sommelier /usr/local/bin/sommelier
 

@@ -4,9 +4,9 @@ lockfile = true
 experimental = true
 
 [vars]
-ver = "v0.0.2"
+ver = "v0.0.3"
 registry = "forge.larkspur.casa/theendbeta"
-image_name = "sandbox-som"
+image_name = "sandbox"
 tag = "{{ vars.registry }}/{{ vars.image_name }}:{{ vars.ver }}"
 
 base_registry = "{{ vars.registry }}"
@@ -14,10 +14,10 @@ base_image_name = "{{ vars.image_name }}-base"
 base_tag = "{{ vars.base_registry }}/{{ vars.base_image_name }}:{{ vars.ver }}"
 
 oci_dir = "mise-oci"
-sbx_name = "som"
+sbx_name = "sbx"
 
 [oci]
-from = "forge.larkspur.casa/sandbox-base-som:v0.0.1"
+from = "forge.larkspur.casa/sandbox-base:v0.0.3"
 tag = "{{ vars.tag }}"
 user = "1000:1000"
 user_id = 1000

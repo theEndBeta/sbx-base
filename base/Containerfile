@@ -89,6 +89,8 @@ RUN --mount=type=cache,target=/var/cache/libdnf5 \
   dnf install -y procps-ng iproute
 
 RUN systemctl --global enable wayland-proxy-virtwl.service
+RUN mkdir --mode=0755 -p /var/lib/systemd/linger && touch /var/lib/systemd/linger/sbx
+COPY --chmod=0644 ./etc-tmpfilesd-gpu.conf /etc/tmpfiles.d/gpu.conf
 
 COPY --chmod=0775 ./bin/ /usr/local/bin/
 

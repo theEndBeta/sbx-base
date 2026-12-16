@@ -1,1 +1,6 @@
 mise-oci/
+
+
+# Added by cargo
+
+/target

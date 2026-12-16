@@ -1,0 +1,12 @@
+[package]
+name = "sbx"
+version = "0.0.3"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+demand = "2.4.3"
+env_logger = "0.11.13"
+log = "0.4.35"
+smolmachines = "1.40.5"

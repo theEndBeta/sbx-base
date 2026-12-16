@@ -4,10 +4,10 @@ lockfile = true
 experimental = true
 
 [vars]
-ver = "v0.0.3"
+ver = "{{ read_toml(path='Cargo.toml')['package']['version'] }}"
 registry = "forge.larkspur.casa/theendbeta"
 image_name = "sandbox"
-tag = "{{ vars.registry }}/{{ vars.image_name }}:{{ vars.ver }}"
+tag = "{{ vars.registry }}/{{ vars.image_name }}:v{{ vars.ver }}"
 
 base_registry = "{{ vars.registry }}"
 base_image_name = "{{ vars.image_name }}-base"

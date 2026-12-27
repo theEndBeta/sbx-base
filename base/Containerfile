@@ -1,6 +1,6 @@
 ARG FEDORA_IMAGE=registry.fedoraproject.org/fedora-minimal
 ARG FEDORA_VERSION=45
-FROM docker.io/rust:1.99 as sommelier
+FROM docker.io/rust:1.100 as sommelier
 
 WORKDIR /app
 

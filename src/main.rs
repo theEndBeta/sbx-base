@@ -260,7 +260,7 @@ fn create(create_args: CreateArgs) -> Result<()> {
             source: ssh_key_dir
                 .into_string()
                 .expect("data_root must be valid utf-8"),
-            target: "/home/sbx/.config/tmux".to_string(),
+            target: "/home/sbx/.ssh".to_string(),
             read_only: true,
             staged: true,
         });

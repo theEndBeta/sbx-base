@@ -36,7 +36,8 @@ run = "podman login {{ vars.registry }}"
 [tasks.base-build]
 description = "Build the base image for the sandbox - {{ vars.base_tag }}"
 run = "podman build -f ./base/Containerfile -t {{ vars.base_tag }}"
-sources = ["base/**"]
+# TODO: add version tag in separate task so we don't depend on Cargo.toml
+sources = ["base/**", "Cargo.toml"]
 
 [tasks.base-push]
 description = "Push the base image for the sandbox - {{ vars.base_tag }}"

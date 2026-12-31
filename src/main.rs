@@ -214,7 +214,7 @@ fn create(create_args: CreateArgs) -> Result<()> {
 
     let local_config_dir = PathBuf::from_iter([std::env::var("HOME")?, ".config".to_string()]);
 
-    let mut builder = Machine::builder("sbx")
+    let mut builder = Machine::builder(create_args.name)
         .image(image)
         .cpus(2)
         .memory_mib(4 * 1024)

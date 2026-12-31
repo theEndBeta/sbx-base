@@ -201,7 +201,7 @@ fn create(create_args: CreateArgs) -> Result<()> {
         create_args.repo, "sandbox-base", create_args.version,
     );
 
-    let data_root = create_args.data_root.join(create_args.name);
+    let data_root = create_args.data_root.join(&create_args.name);
 
     let config_dir = data_root.join("config");
     let local_dir = data_root.join("local");
@@ -214,7 +214,7 @@ fn create(create_args: CreateArgs) -> Result<()> {
 
     let local_config_dir = PathBuf::from_iter([std::env::var("HOME")?, ".config".to_string()]);
 
-    let mut builder = Machine::builder(create_args.name)
+    let mut builder = Machine::builder(&create_args.name)
         .image(image)
         .cpus(2)
         .memory_mib(4 * 1024)
